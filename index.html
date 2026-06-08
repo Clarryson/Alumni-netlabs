@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0a1628" />
+  <meta name="description" content="Alumni NetLabs — solar-powered, offline-first networking engineering labs for rural students everywhere. Learn CCNA, routing, switching and more — 100% free." />
+  <title>Alumni NetLabs — Where Consistency Builds the Internet</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- ============ NAVBAR ============ -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="#hero" class="logo" aria-label="Alumni NetLabs home">
+        <span class="logo-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="28" height="28" fill="none">
+            <circle cx="16" cy="6" r="3" fill="#0066cc"/>
+            <circle cx="6" cy="24" r="3" fill="#3b9eff"/>
+            <circle cx="26" cy="24" r="3" fill="#3b9eff"/>
+            <circle cx="16" cy="16" r="3.2" fill="#ffffff"/>
+            <path d="M16 9v4M14 18l-6 4M18 18l6 4" stroke="#0066cc" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="logo-text">Alumni<span class="logo-accent">NetLabs</span></span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Primary">
+        <a href="#courses">Courses</a>
+        <a href="#how">How It Works</a>
+        <a href="#stories">Stories</a>
+        <a href="#enroll">Enroll</a>
+      </nav>
+
+      <a href="#enroll" class="btn btn-primary btn-sm nav-cta">Enroll Free</a>
+
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="navLinks">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="hero">
+      <div class="hero-grid" aria-hidden="true"></div>
+      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="container hero-inner">
+        <span class="eyebrow"><span class="eyebrow-dot"></span> Built for rural learners · Open to the world</span>
+        <h1 class="hero-title">Where Consistency<br /><span class="grad-text">Builds the Internet</span></h1>
+        <p class="hero-sub">
+          Solar-powered, offline-first networking labs that run even when the grid doesn't.
+          Master real CCNA skills — routing, switching, subnetting — from your village, no data bundle required.
+        </p>
+        <div class="hero-actions">
+          <a href="#courses" class="btn btn-primary">Start Learning</a>
+          <a href="#how" class="btn btn-outline">Explore Labs</a>
+        </div>
+        <ul class="hero-badges" aria-label="Why students choose us">
+          <li><span class="tick" aria-hidden="true">✓</span> 100% Free</li>
+          <li><span class="tick" aria-hidden="true">✓</span> Works Offline</li>
+          <li><span class="tick" aria-hidden="true">✓</span> Solar Powered</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ STATS BAR ============ -->
+    <section class="stats" id="stats" aria-label="Impact in numbers">
+      <div class="container stats-grid">
+        <div class="stat">
+          <div class="stat-num" data-target="120" data-suffix="+">0</div>
+          <div class="stat-label">Students Enrolled</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num" data-target="6" data-suffix="">0</div>
+          <div class="stat-label">CCNA Modules</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num" data-target="50" data-suffix="+">0</div>
+          <div class="stat-label">Lab Topologies</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num" data-target="100" data-suffix="%">0</div>
+          <div class="stat-label">Free Access</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ COURSES ============ -->
+    <section class="section courses" id="courses">
+      <div class="container">
+        <div class="section-head">
+          <span class="kicker">Curriculum</span>
+          <h2 class="section-title">Six modules. One network engineer.</h2>
+          <p class="section-lead">Hands-on labs aligned to the CCNA blueprint — designed to run on low-power devices and patchy connections.</p>
+        </div>
+
+        <div class="card-grid" id="courseGrid">
+          <!-- IP Addressing -->
+          <article class="course-card">
+            <div class="course-top">
+              <span class="course-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#3b9eff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/><circle cx="12" cy="12" r="10"/></svg>
+              </span>
+              <span class="badge badge-beginner">Beginner</span>
+            </div>
+            <h3 class="course-name">IP Addressing</h3>
+            <p class="course-desc">IPv4 &amp; IPv6 fundamentals, address classes, and how packets find their way home.</p>
+            <a href="#enroll" class="btn btn-ghost btn-full">Start Module →</a>
+          </article>
+
+          <!-- Routing & OSPF -->
+          <article class="course-card">
+            <div class="course-top">
+              <span class="course-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#3b9eff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="6" r="2.5"/><circle cx="19" cy="6" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M7 7l3.5 9M17 7l-3.5 9M7.5 6h9"/></svg>
+              </span>
+              <span class="badge badge-intermediate">Intermediate</span>
+            </div>
+            <h3 class="course-name">Routing &amp; OSPF</h3>
+            <p class="course-desc">Build dynamic routing tables, tune OSPF areas, and watch convergence happen live.</p>
+            <a href="#enroll" class="btn btn-ghost btn-full">Start Module →</a>
+          </article>
+
+          <!-- VLANs & Switching -->
+          <article class="course-card">
+            <div class="course-top">
+              <span class="course-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#3b9eff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="9" width="18" height="6" rx="1.5"/><path d="M7 9V5M12 9V5M17 9V5M7 19v-4M12 19v-4M17 19v-4"/></svg>
+              </span>
+              <span class="badge badge-intermediate">Intermediate</span>
+            </div>
+            <h3 class="course-name">VLANs &amp; Switching</h3>
+            <p class="course-desc">Segment networks with VLANs, trunk ports, and spanning-tree without the headaches.</p>
+            <a href="#enroll" class="btn btn-ghost btn-full">Start Module →</a>
+          </article>
+
+          <!-- Firewalls & ACLs -->
+          <article class="course-card">
+            <div class="course-top">
+              <span class="course-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#3b9eff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 3v6c0 5-3.5 8.5-8 11-4.5-2.5-8-6-8-11V5z"/><path d="M9 12l2 2 4-4"/></svg>
+              </span>
+              <span class="badge badge-intermediate">Intermediate</span>
+            </div>
+            <h3 class="course-name">Firewalls &amp; ACLs</h3>
+            <p class="course-desc">Write access control lists, filter traffic, and harden the edge of your network.</p>
+            <a href="#enroll" class="btn btn-ghost btn-full">Start Module →</a>
+          </article>
+
+          <!-- Subnetting Mastery -->
+          <article class="course-card">
+            <div class="course-top">
+              <span class="course-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#3b9eff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+              </span>
+              <span class="badge badge-beginner">Beginner</span>
+            </div>
+            <h3 class="course-name">Subnetting Mastery</h3>
+            <p class="course-desc">VLSM, CIDR, and binary math made effortless — subnet any block in your head.</p>
+            <a href="#enroll" class="btn btn-ghost btn-full">Start Module →</a>
+          </article>
+
+          <!-- WAN Simulation -->
+          <article class="course-card">
+            <div class="course-top">
+              <span class="course-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#3b9eff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg>
+              </span>
+              <span class="badge badge-intermediate">Intermediate</span>
+            </div>
+            <h3 class="course-name">WAN Simulation</h3>
+            <p class="course-desc">Connect sites across distance — PPP, NAT, and serial links in a virtual WAN.</p>
+            <a href="#enroll" class="btn btn-ghost btn-full">Start Module →</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ HOW IT WORKS ============ -->
+    <section class="section how" id="how">
+      <div class="container">
+        <div class="section-head">
+          <span class="kicker">The Method</span>
+          <h2 class="section-title">How It Works</h2>
+          <p class="section-lead">A loop that turns curiosity into certification — three steps, repeated until it's second nature.</p>
+        </div>
+
+        <div class="steps">
+          <div class="step">
+            <span class="step-line" aria-hidden="true"></span>
+            <div class="step-num">01</div>
+            <span class="step-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#0a1628" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h11a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H4z"/><path d="M20 5h-3a2 2 0 0 0-2 2v12a2 2 0 0 1 2-2h3z"/></svg>
+            </span>
+            <h3 class="step-title">Learn</h3>
+            <p class="step-desc">Work through structured Moodle modules — videos, notes, and quizzes that cache to your device and run fully offline.</p>
+          </div>
+
+          <div class="step">
+            <span class="step-line" aria-hidden="true"></span>
+            <div class="step-num">02</div>
+            <span class="step-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#0a1628" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="14" rx="2"/><path d="M6 8l3 3-3 3M12 14h4M2 22h20"/></svg>
+            </span>
+            <h3 class="step-title">Simulate</h3>
+            <p class="step-desc">Spin up real devices in a browser terminal and topology view. Configure routers, ping across subnets, break things safely.</p>
+          </div>
+
+          <div class="step">
+            <div class="step-num">03</div>
+            <span class="step-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#0a1628" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="M9 8l2 2 4-4M8.5 14.5L7 22l5-3 5 3-1.5-7.5"/></svg>
+            </span>
+            <h3 class="step-title">Certify</h3>
+            <p class="step-desc">Submit auto-graded labs that check your configs instantly. Earn module badges that prove you can do the work.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ TESTIMONIALS ============ -->
+    <section class="section stories" id="stories">
+      <div class="container">
+        <div class="section-head">
+          <span class="kicker">Student Stories</span>
+          <h2 class="section-title">Built in the village. Trusted everywhere.</h2>
+        </div>
+
+        <div class="testimonial-grid">
+          <figure class="testimonial">
+            <div class="quote-mark" aria-hidden="true">"</div>
+            <blockquote>I configured my first OSPF network on a phone, by solar light, after the maize harvest. Alumni NetLabs made networking feel possible for someone like me.</blockquote>
+            <figcaption class="testi-person">
+              <span class="avatar" aria-hidden="true">CK</span>
+              <span class="testi-meta">
+                <span class="testi-name">Cynthia Kiprono</span>
+                <span class="testi-ward">Rural Learner</span>
+              </span>
+            </figcaption>
+          </figure>
+
+          <figure class="testimonial">
+            <div class="quote-mark" aria-hidden="true">"</div>
+            <blockquote>No data bundles, no fancy laptop — just the offline labs. I subnet faster than students in town now, and I'm sitting my CCNA next term.</blockquote>
+            <figcaption class="testi-person">
+              <span class="avatar" aria-hidden="true">BK</span>
+              <span class="testi-meta">
+                <span class="testi-name">Brian Kibet</span>
+                <span class="testi-ward">Village Learner</span>
+              </span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ENROLL CTA ============ -->
+    <section class="section enroll" id="enroll">
+      <div class="container enroll-inner">
+        <div class="enroll-copy">
+          <span class="kicker kicker-light">Free Forever</span>
+          <h2 class="enroll-title">Join the next cohort of network engineers.</h2>
+          <p class="enroll-lead">Drop your name and phone — we'll send your offline lab kit and onboarding by SMS. No fees, no catch.</p>
+          <ul class="enroll-points">
+            <li><span class="tick" aria-hidden="true">✓</span> SMS onboarding, no email needed</li>
+            <li><span class="tick" aria-hidden="true">✓</span> Offline lab pack on first login</li>
+            <li><span class="tick" aria-hidden="true">✓</span> Mentor support from local alumni</li>
+          </ul>
+        </div>
+
+        <form class="enroll-form" id="enrollForm" novalidate>
+          <div class="field">
+            <label for="name">Full Name</label>
+            <input type="text" id="name" name="name" placeholder="e.g. Cynthia Kiprono" autocomplete="name" required />
+            <span class="field-error" data-for="name"></span>
+          </div>
+          <div class="field">
+            <label for="phone">Phone Number</label>
+            <input type="tel" id="phone" name="phone" placeholder="07XX XXX XXX" autocomplete="tel" inputmode="numeric" required />
+            <span class="field-error" data-for="phone"></span>
+          </div>
+          <button type="submit" class="btn btn-primary btn-full">Join Now</button>
+          <p class="form-success" id="formSuccess" role="status" hidden>
+            🎉 You're in! Check your phone for an SMS with your first lab.
+          </p>
+          <p class="form-note">We respect your privacy. Your number is only used for onboarding.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="logo">
+          <span class="logo-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32" width="24" height="24" fill="none">
+              <circle cx="16" cy="6" r="3" fill="#0066cc"/>
+              <circle cx="6" cy="24" r="3" fill="#3b9eff"/>
+              <circle cx="26" cy="24" r="3" fill="#3b9eff"/>
+              <circle cx="16" cy="16" r="3.2" fill="#ffffff"/>
+              <path d="M16 9v4M14 18l-6 4M18 18l6 4" stroke="#0066cc" stroke-width="1.6" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <span class="logo-text">Alumni<span class="logo-accent">NetLabs</span></span>
+        </span>
+        <p class="footer-tag">☀️ Powered by solar. Built for the world.</p>
+      </div>
+
+      <nav class="footer-links" aria-label="Footer">
+        <a href="#courses">Courses</a>
+        <a href="#how">How It Works</a>
+        <a href="#stories">Stories</a>
+        <a href="#enroll">Enroll</a>
+      </nav>
+    </div>
+    <div class="footer-bottom">
+      <p>© <span id="year"></span> Alumni NetLabs · Networking education for everyone, everywhere</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
