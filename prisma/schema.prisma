@@ -1,0 +1,208 @@
+// This is your Prisma schema file for the CCNA Zero-to-Hero Learning Platform
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// User model
+model User {
+  id              Int      @id @default(autoincrement())
+  email           String   @unique
+  passwordHash    String
+  displayName     String
+  createdAt       DateTime @default(now())
+  currentModuleId Int?
+  xpTotal         Int      @default(0)
+  streakDays      Int      @default(0)
+  lastStudyDate   DateTime?
+
+  // Relations
+  currentModule   Module?   @relation("CurrentModule", fields: [currentModuleId], references: [id])
+  moduleProgress  UserModuleProgress[] @relation("UserModuleProgress")
+  labProgress     UserLabProgress[] @relation("UserLabProgress")
+  quizResults     UserQuizResult[] @relation("UserQuizResults")
+  pipelineWeeks   UserPipelineWeek[] @relation("UserPipelineWeeks")
+  setupProgress   SetupWizardProgress? @relation("UserSetupProgress")
+
+  @@index([email])
+}
+
+// Module model
+model Module {
+  id              Int      @id @default(autoincrement())
+  title           String
+  ccnaDomain      String
+  examWeightPercent Int
+  studyWeeks      Int
+  simulatorTool   String
+  offlineRating   String   // Full / Partial
+  analogyText     String?
+  studyTip        String?
+  netacadRef      String?
+
+  // Relations
+  topics          Topic[] @relation("ModuleTopics")
+  labs            Lab[] @relation("ModuleLabs")
+  moduleProgress  UserModuleProgress[] @relation("ModuleUserProgress")
+  quizQuestions   QuizQuestion[] @relation("ModuleQuizQuestions")
+  // Reverse relation for currentModule
+  usersCurrentModule User[] @relation("CurrentModule")
+  quizResults     UserQuizResult[] @relation("ModuleQuizResults")
+
+  @@index([id])
+}
+
+// Topic model
+model Topic {
+  id              Int      @id @default(autoincrement())
+  moduleId        Int
+  title           String
+  keyConcepts     String?
+  resources       String?  // JSON string or relation table - using String for simplicity
+  examTopicRef    String?
+
+  // Relations
+  module          Module   @relation("ModuleTopics", fields: [moduleId], references: [id])
+  labs            Lab[] @relation("TopicLabs")
+
+  @@index([moduleId])
+}
+
+// Lab model
+model Lab {
+  id              Int      @id @default(autoincrement())
+  moduleId        Int
+  labCode         String   // e.g. "L1-1"
+  title           String
+  tool            String   // Packet Tracer, GNS3, EVE-NG, etc.
+  objective       String
+  source          String?  // e.g. "GNS3", "EVE-NG"
+  cliCommandsFocus String?  // Stored as formatted string or JSON
+  offlineCapable  Boolean  @default(true)
+  topicId         Int?
+
+  // Relations
+  module          Module   @relation("ModuleLabs", fields: [moduleId], references: [id])
+  topic           Topic?   @relation("TopicLabs", fields: [topicId], references: [id])
+  userProgress    UserLabProgress[] @relation("LabUserProgress")
+
+  @@index([moduleId])
+  @@index([labCode])
+}
+
+// UserLabProgress model
+model UserLabProgress {
+  id              Int      @id @default(autoincrement())
+  userId          Int
+  labId           Int
+  completed       Boolean  @default(false)
+  completedAt     DateTime?
+
+  // Relations
+  user            User     @relation("UserLabProgress", fields: [userId], references: [id])
+  lab             Lab      @relation("LabUserProgress", fields: [labId], references: [id])
+
+  @@unique([userId, labId])
+  @@index([userId])
+  @@index([labId])
+}
+
+// QuizQuestion model
+model QuizQuestion {
+  id              Int      @id @default(autoincrement())
+  moduleId        Int
+  questionText    String
+  options         Json     // Array of strings for multiple choice options
+  correctOptionIndex Int
+  explanationText String?
+  ccnaTopicRef    String?
+
+  // Relations
+  module          Module   @relation("ModuleQuizQuestions", fields: [moduleId], references: [id])
+  // No direct relation to UserQuizResult - quiz results are stored per module, not per question
+
+  @@index([moduleId])
+}
+
+// UserQuizResult model
+model UserQuizResult {
+  id              Int      @id @default(autoincrement())
+  userId          Int
+  moduleId        Int
+  score           Int      // Percentage score (0-100)
+  takenAt         DateTime @default(now())
+  answers         Json     // User's selected answers (array of option indices)
+
+  // Relations
+  user            User     @relation("UserQuizResults", fields: [userId], references: [id])
+  module          Module   @relation("ModuleQuizResults", fields: [moduleId], references: [id])
+
+  @@unique([userId, moduleId])
+  @@index([userId])
+  @@index([moduleId])
+}
+
+// UserModuleProgress model
+model UserModuleProgress {
+  id              Int      @id @default(autoincrement())
+  userId          Int
+  moduleId        Int
+  status          ModuleStatus @default(not_started)
+  completedAt     DateTime?
+  xpAwarded       Int      @default(0)
+
+  // Relations
+  user            User     @relation("UserModuleProgress", fields: [userId], references: [id])
+  module          Module   @relation("ModuleUserProgress", fields: [moduleId], references: [id])
+
+  @@unique([userId, moduleId])
+  @@index([userId])
+  @@index([moduleId])
+}
+
+// UserPipelineWeek model
+model UserPipelineWeek {
+  id              Int      @id @default(autoincrement())
+  userId          Int
+  weekNumber      Int      // 1-14
+  status          PipelineWeekStatus @default(not_started)
+
+  // Relations
+  user            User     @relation("UserPipelineWeeks", fields: [userId], references: [id])
+
+  @@unique([userId, weekNumber])
+  @@index([userId])
+  @@index([weekNumber])
+}
+
+// SetupWizardProgress model
+model SetupWizardProgress {
+  id              Int      @id @default(autoincrement())
+  userId          Int
+  steps           Json     // Bitmask or array of completed step IDs
+
+  // Relations
+  user            User     @relation("UserSetupProgress", fields: [userId], references: [id])
+
+  @@unique([userId])
+  @@index([userId])
+}
+
+// Enums
+enum ModuleStatus {
+  not_started
+  in_progress
+  complete
+}
+
+enum PipelineWeekStatus {
+  not_started
+  in_progress
+  complete
+}
