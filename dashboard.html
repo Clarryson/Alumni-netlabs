@@ -1,0 +1,1057 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Alumni NetLabs</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --navy: #0A1628;
+            --electric-blue: #0066CC;
+            --white: #FFFFFF;
+            --light-blue: #D6E8F7;
+            --dark-gray: #4A4A4A;
+            --success-green: #28a745;
+            --warning-yellow: #ffc107;
+            --danger-red: #dc3545;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--white);
+            color: var(--dark-gray);
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        /* Navbar - Same as index.html */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: var(--navy);
+            color: var(--white);
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--white);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: var(--white);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--electric-blue);
+        }
+
+        .cta-button {
+            background-color: var(--electric-blue);
+            color: var(--white);
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 4px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .cta-button:hover {
+            background-color: #0052a3;
+        }
+
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            background-color: var(--electric-blue);
+            color: var(--white);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: bold;
+        }
+
+        .notification-bell {
+            position: relative;
+            font-size: 1.25rem;
+            cursor: pointer;
+        }
+
+        .notification-badge {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background-color: var(--danger-red);
+            color: var(--white);
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 0.75rem;
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+        }
+
+        .hamburger span {
+            width: 25px;
+            height: 3px;
+            background-color: var(--white);
+            border-radius: 3px;
+        }
+
+        /* Welcome Banner */
+        .welcome-banner {
+            background-color: var(--light-blue);
+            padding: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .welcome-text {
+            flex: 1;
+            min-width: 250px;
+        }
+
+        .welcome-text h2 {
+            color: var(--navy);
+            margin-bottom: 0.5rem;
+        }
+
+        .progress-container {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 10px;
+            background-color: rgba(255, 255, 255, 0.3);
+            border-radius: 5px;
+            overflow: hidden;
+            margin: 1rem 0;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background-color: var(--electric-blue);
+            width: 45%; /* 45% completion */
+            transition: width 0.5s ease;
+        }
+
+        .progress-text {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.875rem;
+            color: var(--dark-gray);
+        }
+
+        .cta-button {
+            padding: 0.75rem 1.5rem;
+        }
+
+        /* CCNA Roadmap */
+        .ccna-roadmap {
+            padding: 2rem;
+        }
+
+        .roadmap-title {
+            text-align: center;
+            margin-bottom: 2rem;
+            color: var(--navy);
+        }
+
+        .roadmap-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .roadmap-node {
+            flex: 1;
+            min-width: 120px;
+            text-align: center;
+            position: relative;
+        }
+
+        .node-circle {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            margin: 0 auto 1rem;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .node-circle.completed {
+            background-color: var(--success-green);
+            color: var(--white);
+        }
+
+        .node-circle.current {
+            background-color: var(--electric-blue);
+            color: var(--white);
+            animation: pulse 2s infinite;
+        }
+
+        .node-circle.locked {
+            background-color: #ccc;
+            color: var(--white);
+        }
+
+        .node-icon {
+            font-size: 1.5rem;
+        }
+
+        .node-label {
+            font-weight: 600;
+            margin-top: 0.5rem;
+        }
+
+        .node-status {
+            font-size: 0.875rem;
+            margin-top: 0.25rem;
+        }
+
+        .roadmap-connector {
+            flex: 1;
+            height: 4px;
+            background-color: #ccc;
+            position: relative;
+        }
+
+        .roadmap-connector.completed {
+            background-color: var(--success-green);
+        }
+
+        .roadmap-connector.current {
+            background-color: var(--electric-blue);
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        /* Stats Row */
+        .stats-row {
+            padding: 2rem;
+            display: flex;
+            justify-content: space-between;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .stat-card {
+            flex: 1;
+            min-width: 180px;
+            background-color: var(--white);
+            border-radius: 8px;
+            padding: 1.5rem;
+            text-align: center;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--electric-blue);
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-size: 0.95rem;
+            color: var(--dark-gray);
+        }
+
+        /* Achievement Badges */
+        .achievement-badges {
+            padding: 2rem;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 2rem;
+            color: var(--navy);
+        }
+
+        .badges-container {
+            display: flex;
+            overflow-x: auto;
+            gap: 1rem;
+            padding-bottom: 1rem;
+        }
+
+        .badge {
+            flex: 0 0 80px;
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background-color: var(--white);
+            border: 2px solid #eee;
+            transition: all 0.3s ease;
+        }
+
+        .badge.earned {
+            border-color: var(--electric-blue);
+        }
+
+        .badge.locked {
+            opacity: 0.5;
+            filter: grayscale(100%);
+        }
+
+        .badge-icon {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .badge-label {
+            font-size: 0.75rem;
+            text-align: center;
+            font-weight: 600;
+        }
+
+        /* Weekly Leaderboard */
+        .weekly-leaderboard {
+            padding: 2rem;
+            background-color: var(--light-blue);
+            border-radius: 8px;
+        }
+
+        .leaderboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .leaderboard-header h3 {
+            color: var(--navy);
+        }
+
+        .trophy-icon {
+            color: var(--warning-yellow);
+            font-size: 1.5rem;
+        }
+
+        .leaderboard-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+        }
+
+        .leaderboard-table th,
+        .leaderboard-table td {
+            padding: 1rem;
+            text-align: left;
+        }
+
+        .leaderboard-table th {
+            background-color: rgba(0, 102, 204, 0.1);
+            font-weight: 600;
+            color: var(--navy);
+        }
+
+        .leaderboard-table tr {
+            background-color: var(--white);
+            border-bottom: 1px solid #eee;
+        }
+
+        .leaderboard-table tr.highlight {
+            background-color: var(--electric-blue);
+            color: var(--white);
+        }
+
+        .leaderboard-table tr:hover:not(.highlight) {
+            background-color: #f0f0f0;
+        }
+
+        .rank {
+            font-weight: bold;
+            color: var(--electric-blue);
+            min-width: 30px;
+        }
+
+        /* Recent Activity */
+        .recent-activity {
+            padding: 2rem;
+        }
+
+        .activity-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            padding: 1rem 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .activity-item:last-child {
+            border-bottom: none;
+        }
+
+        .activity-icon {
+            width: 40px;
+            height: 40px;
+            background-color: var(--electric-blue);
+            color: var(--white);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-shrink: 0;
+        }
+
+        .activity-text {
+            flex: 1;
+        }
+
+        .activity-text h4 {
+            margin-bottom: 0.25rem;
+            color: var(--navy);
+        }
+
+        .activity-text p {
+            margin-bottom: 0.5rem;
+            color: var(--dark-gray);
+        }
+
+        .activity-time {
+            font-size: 0.875rem;
+            color: #666;
+        }
+
+        /* Networking Glossary Sidebar */
+        .glossary-sidebar {
+            position: fixed;
+            top: 0;
+            right: -300px;
+            width: 300px;
+            height: 100vh;
+            background-color: var(--white);
+            box-shadow: -2px 0 10px rgba(0, 0, 0, 0.1);
+            padding: 2rem;
+            transition: right 0.3s ease;
+            z-index: 1000;
+        }
+
+        .glossary-sidebar.open {
+            right: 0;
+        }
+
+        .glossary-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .glossary-header h3 {
+            color: var(--navy);
+        }
+
+        .close-sidebar {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--dark-gray);
+        }
+
+        .glossary-item {
+            padding: 1rem 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .glossary-item:last-child {
+            border-bottom: none;
+        }
+
+        .glossary-term {
+            font-weight: 600;
+            color: var(--navy);
+            margin-bottom: 0.5rem;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .glossary-analogy {
+            font-style: italic;
+            color: var(--dark-gray);
+        }
+
+        .sidebar-toggle {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background-color: var(--electric-blue);
+            color: var(--white);
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            z-index: 1001;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Footer - Same as index.html */
+        .footer {
+            background-color: var(--navy);
+            color: var(--white);
+            padding: 3rem 2rem;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-column {
+            flex: 1;
+            min-width: 250px;
+        }
+
+        .footer-column h3 {
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-column ul {
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-column li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-column a {
+            color: rgba(255, 255, 255, 0.8);
+            transition: color 0.3s;
+        }
+
+        .footer-column a:hover {
+            color: var(--white);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.875rem;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                gap: 1rem;
+                background-color: var(--navy);
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                padding: 1rem;
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .hamburger {
+                display: flex;
+            }
+
+            .welcome-banner {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .roadmap-container {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .roadmap-connector {
+                display: none;
+            }
+
+            .stats-row {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .leaderboard-table th,
+            .leaderboard-table td {
+                padding: 0.75rem;
+                font-size: 0.9rem;
+            }
+
+            .glossary-sidebar {
+                width: 100%;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .welcome-text h2 {
+                font-size: 1.5rem;
+            }
+
+            .progress-text {
+                flex-direction: column;
+                gap: 0.5rem;
+                align-items: flex-start;
+            }
+
+            .stat-card {
+                min-width: 150px;
+            }
+
+            .badges-container {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="logo">Alumni NetLabs</div>
+        <ul class="nav-links">
+            <li><a href="index.html">Courses</a></li>
+            <li><a href="lab.html">Labs</a></li>
+            <li><a href="#" class="active">Dashboard</a></li>
+            <li><a href="admin.html">Admin</a></li>
+        </ul>
+        <div class="user-profile">
+            <div class="user-avatar">BK</div>
+            <div>
+                <div>Brian Kipkoech</div>
+                <div style="font-size: 0.875rem; opacity: 0.8;">Student</div>
+            </div>
+        </div>
+        <div class="notification-bell">
+            <i class="fa-solid fa-bell"></i>
+            <div class="notification-badge">3</div>
+        </div>
+        <div class="hamburger" id="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </nav>
+
+    <!-- Welcome Banner -->
+    <section class="welcome-banner fade-in">
+        <div class="welcome-text">
+            <h2>Welcome back, Brian!</h2>
+            <p>You are on Module 3 of 6. Keep going.</p>
+        </div>
+        <div class="progress-container">
+            <div class="progress-text">
+                <span>45% Complete</span>
+                <span>6 Modules</span>
+            </div>
+            <div class="progress-bar">
+                <div class="progress-fill"></div>
+            </div>
+        </div>
+        <a href="lab.html" class="cta-button">Continue Where You Left Off →</a>
+    </section>
+
+    <!-- CCNA Roadmap -->
+    <section class="ccna-roadmap">
+        <h2 class="section-title fade-in">Your CCNA Journey</h2>
+        <div class="roadmap-container">
+            <!-- Node 1 -->
+            <div class="roadmap-node fade-in">
+                <div class="node-circle completed">
+                    <div class="node-icon"><i class="fa-solid fa-check"></i></div>
+                </div>
+                <div class="node-label">Module 1</div>
+                <div class="node-status">IP Addressing</div>
+                <div class="node-status">Completed</div>
+            </div>
+            <div class="roadmap-connector completed"></div>
+
+            <!-- Node 2 -->
+            <div class="roadmap-node fade-in">
+                <div class="node-circle completed">
+                    <div class="node-icon"><i class="fa-solid fa-check"></i></div>
+                </div>
+                <div class="node-label">Module 2</div>
+                <div class="node-status">Routing & OSPF</div>
+                <div class="node-status">Completed</div>
+            </div>
+            <div class="roadmap-connector completed"></div>
+
+            <!-- Node 3 -->
+            <div class="roadmap-node fade-in">
+                <div class="node-circle current">
+                    <div class="node-icon"><i class="fa-solid fa-router"></i></div>
+                </div>
+                <div class="node-label">Module 3</div>
+                <div class="node-status">VLANs & Switching</div>
+                <div class="node-status">In Progress</div>
+            </div>
+            <div class="roadmap-connector current"></div>
+
+            <!-- Node 4 -->
+            <div class="roadmap-node fade-in">
+                <div class="node-circle locked">
+                    <div class="node-icon"><i class="fa-solid fa-lock"></i></div>
+                </div>
+                <div class="node-label">Module 4</div>
+                <div class="node-status">Firewalls & ACLs</div>
+                <div class="node-status">Locked</div>
+            </div>
+            <div class="roadmap-connector locked"></div>
+
+            <!-- Node 5 -->
+            <div class="roadmap-node fade-in">
+                <div class="node-circle locked">
+                    <div class="node-icon"><i class="fa-solid fa-lock"></i></div>
+                </div>
+                <div class="node-label">Module 5</div>
+                <div class="node-status">Subnetting Mastery</div>
+                <div class="node-status">Locked</div>
+            </div>
+            <div class="roadmap-connector locked"></div>
+
+            <!-- Node 6 -->
+            <div class="roadmap-node fade-in">
+                <div class="node-circle locked">
+                    <div class="node-icon"><i class="fa-solid fa-lock"></i></div>
+                </div>
+                <div class="node-label">Module 6</div>
+                <div class="node-status">WAN Simulation</div>
+                <div class="node-status">Locked</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Row -->
+    <section class="stats-row">
+        <div class="stat-card fade-in">
+            <span class="stat-value">4</span>
+            <span class="stat-label">Labs Completed</span>
+        </div>
+        <div class="stat-card fade-in">
+            <span class="stat-value">78%</span>
+            <span class="stat-label">Quiz Average</span>
+        </div>
+        <div class="stat-card fade-in">
+            <span class="stat-value">12h</span>
+            <span class="stat-label">Time Studied</span>
+        </div>
+        <div class="stat-card fade-in">
+            <span class="stat-value">5</span>
+            <span class="stat-label">Current Streak (days)</span>
+        </div>
+    </section>
+
+    <!-- Achievement Badges -->
+    <section class="achievement-badges">
+        <h2 class="section-title fade-in">Achievement Badges</h2>
+        <div class="badges-container">
+            <!-- Earned Badges -->
+            <div class="badge earned fade-in">
+                <div class="badge-icon"><i class="fa-solid fa-sign-in"></i></div>
+                <div class="badge-label">First Login</div>
+            </div>
+            <div class="badge earned fade-in">
+                <div class="badge-icon"><i class="fa-solid fa-check-circle"></i></div>
+                <div class="badge-label">Module 1 Complete</div>
+            </div>
+            <div class="badge earned fade-in">
+                <div class="badge-icon"><i class="fa-solid fa-check-circle"></i></div>
+                <div class="badge-label">Module 2 Complete</div>
+            </div>
+            <div class="badge earned fade-in">
+                <div class="badge-icon"><i class="fa-solid fa-flask"></i></div>
+                <div class="badge-label">First Lab</div>
+            </div>
+            <!-- Locked Badges -->
+            <div class="badge locked fade-in">
+                <div class="badge-icon"><i class="fa-solid fa-check-circle"></i></div>
+                <div class="badge-label">Module 3 Complete</div>
+            </div>
+            <div class="badge locked fade-in">
+                <div class="badge-icon"><i class="fa-solid fa-bolt"></i></div>
+                <div class="badge-label">Speed Demon</div>
+            </div>
+            <div class="badge locked fade-in">
+                <div class="badge-icon"><i class="fa-solid fa-certificate"></i></div>
+                <div class="badge-label">CCNA Graduate</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Weekly Leaderboard -->
+    <section class="weekly-leaderboard fade-in">
+        <div class="leaderboard-header">
+            <h3>Weekly Leaderboard</h3>
+            <div class="trophy-icon"><i class="fa-solid fa-trophy"></i></div>
+        </div>
+        <table class="leaderboard-table">
+            <thead>
+                <tr>
+                    <th>Rank</th>
+                    <th>Name</th>
+                    <th>Labs This Week</th>
+                    <th>Score</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="rank">1</td>
+                    <td>Faith Chebet</td>
+                    <td>5</td>
+                    <td>92</td>
+                </tr>
+                <tr class="highlight">
+                    <td class="rank">2</td>
+                    <td>Brian Kipkoech</td>
+                    <td>4</td>
+                    <td>85</td>
+                </tr>
+                <tr>
+                    <td class="rank">3</td>
+                    <td>David Mwangi</td>
+                    <td>3</td>
+                    <td>78</td>
+                </tr>
+                <tr>
+                    <td class="rank">4</td>
+                    <td>Grace Wambui</td>
+                    <td>3</td>
+                    <td>75</td>
+                </tr>
+                <tr>
+                    <td class="rank">5</td>
+                    <td>Joseph Kiprotich</td>
+                    <td>2</td>
+                    <td>72</td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <!-- Recent Activity -->
+    <section class="recent-activity fade-in">
+        <h2 class="section-title">Recent Activity</h2>
+        <div class="activity-item">
+            <div class="activity-icon"><i class="fa-solid fa-flask"></i></div>
+            <div class="activity-text">
+                <h4>Completed OSPF Lab 1</h4>
+                <p>Score 85% — OSPF neighbor adjacency verified</p>
+                <p class="activity-time">2 hours ago</p>
+            </div>
+        </div>
+        <div class="activity-item">
+            <div class="activity-icon"><i class="fa-solid fa-play-circle"></i></div>
+            <div class="activity-text">
+                <h4>Watched VLANs intro video</h4>
+                <p>Introduction to virtual LANs and switching concepts</p>
+                <p class="activity-time">Yesterday</p>
+            </div>
+        </div>
+        <div class="activity-item">
+            <div class="activity-icon"><i class="fa-solid fa-book-open"></i></div>
+            <div class="activity-text">
+                <h4>Studied IP Addressing</h4>
+                <p>Completed subnet masking practice exercises</p>
+                <p class="activity-time">2 days ago</p>
+            </div>
+        </div>
+        <div class="activity-item">
+            <div class="activity-icon"><i class="fa-solid fa-comments"></i></div>
+            <div class="activity-text">
+                <h4>Forum post: VLAN trunking</h4>
+                <p>Asked about inter-switch link configuration</p>
+                <p class="activity-time">3 days ago</p>
+            </div>
+        </div>
+        <div class="activity-item">
+            <div class="activity-icon"><i class="fa-solid fa-user-plus"></i></div>
+            <div class="activity-text">
+                <h4>New achievement unlocked</h4>
+                <p>Earned "First Lab" badge</p>
+                <p class="activity-time">4 days ago</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Networking Glossary Sidebar -->
+    <div class="glossary-sidebar" id="glossarySidebar">
+        <div class="glossary-header">
+            <h3>Networking Glossary</h3>
+            <button class="close-sidebar" id="closeSidebar">&times;</button>
+        </div>
+        <div class="glossary-item">
+            <div class="glossary-term">Router <span>/ Matatu Stage</span></div>
+            <div class="glossary-analogy">Like a matatu stage directing vehicles to different routes, a router directs data packets to different networks.</div>
+        </div>
+        <div class="glossary-item">
+            <div class="glossary-term">IP Address <span>/ Plot Number</span></div>
+            <div class="glossary-analogy">Just as each plot of land has a unique number for identification, each device has a unique IP address on the network.</div>
+        </div>
+        <div class="glossary-item">
+            <div class="glossary-term">Bandwidth <span>/ Pipe Width</span></div>
+            <div class="glossary-analogy">Bandwidth is like the width of a water pipe - wider pipe means more water can flow through at once.</div>
+        </div>
+        <div class="glossary-item">
+            <div class="glossary-term">Packet <span>/ Boda Boda Envelope</span></div>
+            <div class="glossary-analogy">Data packets are like Boda Boda envelopes carrying messages - each has a destination address and contents.</div>
+        </div>
+        <div class="glossary-item">
+            <div class="glossary-term">Firewall <span>/ Gate Watchman</span></div>
+            <div class="glossary-analogy">A firewall is like a gate watchman who checks everyone entering and leaving, allowing only authorized passage.</div>
+        </div>
+        <div class="glossary-item">
+            <div class="glossary-term">Switch <span>/ Junction Box</span></div>
+            <div class="glossary-analogy">A network switch is like a junction box where multiple wires connect and direct traffic to the right destination.</div>
+        </div>
+        <div class="glossary-item">
+            <div class="glossary-term">DNS <span>/ Phone Directory</span></div>
+            <div class="glossary-analogy">DNS is like a phone directory that translates names (websites) to numbers (IP addresses) so you can find them.</div>
+        </div>
+        <div class="glossary-item">
+            <div class="glossary-term">VLAN <span>/ School Class Groups</span></div>
+            <div class="glossary-analogy">VLANs are like dividing a school into class groups - students in different groups don't interact unless through specific channels.</div>
+        </div>
+    </div>
+
+    <button class="sidebar-toggle" id="sidebarToggle">
+        <i class="fa-solid fa-book"></i>
+    </button>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-column">
+                <h3>Alumni NetLabs</h3>
+                <p>Powered by solar. Built for Kenya.</p>
+                <p>An offline-first networking education platform bringing real CCNA labs to rural students through solar-powered Raspberry Pi hotspots.</p>
+            </div>
+            <div class="footer-column">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="index.html">Courses</a></li>
+                    <li><a href="lab.html">Labs</a></li>
+                    <li><a href="dashboard.html">Dashboard</a></li>
+                    <li><a href="#">About</a></li>
+                    <li><a href="admin.html">Admin</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Contact</h3>
+                <ul>
+                    <li><i class="fa-solid fa-location-dot"></i> Rural Kenya</li>
+                    <li><i class="fa-solid fa-phone"></i> +254 XXX XXXXX</li>
+                    <li><i class="fa-solid fa-envelope"></i> info@alumninetlabs.ke</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            © 2025 Alumni NetLabs — Build the Internet from Anywhere
+        </div>
+    </footer>
+
+    <script>
+        // Hamburger menu toggle
+        document.getElementById('hamburger').addEventListener('click', function() {
+            document.querySelector('.nav-links').classList.toggle('active');
+        });
+
+        // Glossary sidebar toggle
+        document.getElementById('sidebarToggle').addEventListener('click', function() {
+            document.getElementById('glossarySidebar').classList.toggle('open');
+        });
+
+        document.getElementById('closeSidebar').addEventListener('click', function() {
+            document.getElementById('glossarySidebar').classList.remove('open');
+        });
+
+        // Close sidebar when clicking outside
+        document.addEventListener('click', function(e) {
+            const sidebar = document.getElementById('glossarySidebar');
+            const toggle = document.getElementById('sidebarToggle');
+            if (!sidebar.contains(e.target) && !toggle.contains(e.target)) {
+                sidebar.classList.remove('open');
+            }
+        });
+
+        // Animate progress bar on load
+        document.addEventListener('DOMContentLoaded', function() {
+            setTimeout(() => {
+                document.querySelector('.progress-fill').style.width = '45%';
+            }, 500);
+        });
+    </script>
+</body>
+</html>

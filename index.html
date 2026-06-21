@@ -1,0 +1,923 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alumni NetLabs - Build the Internet from Anywhere</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --navy: #0A1628;
+            --electric-blue: #0066CC;
+            --white: #FFFFFF;
+            --light-blue: #D6E8F7;
+            --dark-gray: #4A4A4A;
+            --success-green: #28a745;
+            --warning-yellow: #ffc107;
+            --danger-red: #dc3545;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--white);
+            color: var(--dark-gray);
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+        }
+
+        /* Navbar */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: var(--navy);
+            color: var(--white);
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--white);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: var(--white);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--electric-blue);
+        }
+
+        .cta-button {
+            background-color: var(--electric-blue);
+            color: var(--white);
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 4px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .cta-button:hover {
+            background-color: #0052a3;
+        }
+
+        .cta-outline {
+            background-color: transparent;
+            border: 2px solid var(--white);
+            color: var(--white);
+        }
+
+        .cta-outline:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+        }
+
+        .hamburger span {
+            width: 25px;
+            height: 3px;
+            background-color: var(--white);
+            border-radius: 3px;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            background-color: var(--navy);
+            color: var(--white);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            margin-bottom: 2rem;
+            max-width: 800px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        /* Network Grid Background */
+        .network-grid {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0.1;
+            pointer-events: none;
+        }
+
+        /* Stats Bar */
+        .stats-bar {
+            background-color: var(--navy);
+            color: var(--white);
+            padding: 2rem;
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+
+        .stat-item {
+            text-align: center;
+            min-width: 150px;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            display: block;
+        }
+
+        .stat-label {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+
+        /* Featured Courses */
+        .featured-courses {
+            padding: 4rem 2rem;
+            background-color: var(--light-blue);
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: var(--navy);
+        }
+
+        .courses-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .course-card {
+            background-color: var(--white);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .course-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .course-icon {
+            font-size: 2rem;
+            text-align: center;
+            padding: 1.5rem;
+            color: var(--electric-blue);
+        }
+
+        .course-content {
+            padding: 1.5rem;
+        }
+
+        .course-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .course-module {
+            background-color: var(--electric-blue);
+            color: var(--white);
+            padding: 0.25rem 0.75rem;
+            border-radius: 4px;
+            font-size: 0.875rem;
+        }
+
+        .course-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .course-description {
+            color: var(--dark-gray);
+            margin-bottom: 1rem;
+            font-size: 0.95rem;
+        }
+
+        .course-meta {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.875rem;
+            color: var(--dark-gray);
+            margin-bottom: 1rem;
+        }
+
+        .difficulty-badge {
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .difficulty-beginner {
+            background-color: #d4edda;
+            color: #155724;
+        }
+
+        .difficulty-intermediate {
+            background-color: #cce5ff;
+            color: #004085;
+        }
+
+        .difficulty-advanced {
+            background-color: #f8d7da;
+            color: #721c24;
+        }
+
+        .course-button {
+            width: 100%;
+            padding: 0.75rem;
+            background-color: var(--electric-blue);
+            color: var(--white);
+            border: none;
+            border-radius: 4px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .course-button:hover {
+            background-color: #0052a3;
+        }
+
+        /* How It Works */
+        .how-it-works {
+            padding: 4rem 2rem;
+        }
+
+        .steps-container {
+            display: flex;
+            justify-content: space-between;
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            flex-wrap: wrap;
+        }
+
+        .step {
+            flex: 1;
+            min-width: 250px;
+            text-align: center;
+            padding: 2rem;
+            position: relative;
+        }
+
+        .step-number {
+            font-size: 3rem;
+            font-weight: bold;
+            color: var(--electric-blue);
+            margin-bottom: 1rem;
+        }
+
+        .step-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--navy);
+        }
+
+        .step-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: var(--navy);
+        }
+
+        .step-description {
+            color: var(--dark-gray);
+            line-height: 1.5;
+        }
+
+        .step-connector {
+            position: absolute;
+            top: 50%;
+            right: -20px;
+            width: 40px;
+            height: 2px;
+            background-color: var(--electric-blue);
+            transform: translateY(-50%);
+        }
+
+        /* Testimonials */
+        .testimonials {
+            padding: 4rem 2rem;
+            background-color: var(--light-blue);
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .testimonial-card {
+            background-color: var(--white);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            padding: 2rem;
+        }
+
+        .testimonial-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .testimonial-avatar {
+            width: 60px;
+            height: 60px;
+            background-color: var(--electric-blue);
+            color: var(--white);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: bold;
+            margin-right: 1rem;
+        }
+
+        .testimonial-info h3 {
+            margin-bottom: 0.25rem;
+            color: var(--navy);
+        }
+
+        .testimonial-info p {
+            color: var(--dark-gray);
+            font-size: 0.875rem;
+            margin: 0;
+        }
+
+        .testimonial-text {
+            font-style: italic;
+            color: var(--dark-gray);
+            line-height: 1.7;
+        }
+
+        /* Enrollment CTA */
+        .enrollment-cta {
+            background-color: var(--navy);
+            color: var(--white);
+            padding: 4rem 2rem;
+            text-align: center;
+        }
+
+        .enrollment-form {
+            max-width: 600px;
+            margin: 2rem auto 0;
+            display: grid;
+            gap: 1rem;
+        }
+
+        .enrollment-form input,
+        .enrollment-form select {
+            padding: 0.75rem;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 4px;
+            background-color: rgba(255, 255, 255, 0.1);
+            color: var(--white);
+            font-size: 1rem;
+        }
+
+        .enrollment-form input::placeholder,
+        .enrollment-form select {
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .submit-message {
+            margin-top: 1rem;
+            padding: 1rem;
+            background-color: rgba(40, 167, 69, 0.2);
+            border: 1px solid #28a745;
+            border-radius: 4px;
+            display: none;
+        }
+
+        /* Footer */
+        .footer {
+            background-color: var(--navy);
+            color: var(--white);
+            padding: 3rem 2rem;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-column {
+            flex: 1;
+            min-width: 250px;
+        }
+
+        .footer-column h3 {
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-column ul {
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-column li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-column a {
+            color: rgba(255, 255, 255, 0.8);
+            transition: color 0.3s;
+        }
+
+        .footer-column a:hover {
+            color: var(--white);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.875rem;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .fade-in {
+            animation: fadeIn 0.6s ease-out forwards;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                gap: 1rem;
+                background-color: var(--navy);
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                padding: 1rem;
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .hamburger {
+                display: flex;
+            }
+
+            .hero h1 {
+                font-size: 2.25rem;
+            }
+
+            .hero p {
+                font-size: 1.1rem;
+            }
+
+            .stats-bar {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .steps-container {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .step-connector {
+                display: none;
+            }
+
+            .footer-content {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 1.75rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+            }
+        }
+
+        /* Smooth scroll */
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="logo">Alumni NetLabs</div>
+        <ul class="nav-links">
+            <li><a href="#courses">Courses</a></li>
+            <li><a href="#labs">Labs</a></li>
+            <li><a href="#dashboard">Dashboard</a></li>
+            <li><a href="#enroll">Enroll</a></li>
+        </ul>
+        <div class="cta-button">Enroll Free</div>
+        <div class="hamburger" id="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="network-grid" id="networkGrid"></div>
+        <div class="hero-content fade-in">
+            <h1>Build the Internet from Anywhere</h1>
+            <p>Solar-powered. Browser-based. 100% free. Real CCNA labs on your phone.</p>
+            <div class="hero-buttons">
+                <button class="cta-button">Start Learning</button>
+                <button class="cta-button cta-outline">Explore Labs</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Animated Stats Bar -->
+    <section class="stats-bar">
+        <div class="stat-item fade-in">
+            <span class="stat-number" id="studentsCount">0</span>
+            <span class="stat-label">Students Enrolled</span>
+        </div>
+        <div class="stat-item fade-in">
+            <span class="stat-number" id="modulesCount">0</span>
+            <span class="stat-label">CCNA Modules</span>
+        </div>
+        <div class="stat-item fade-in">
+            <span class="stat-number" id="topologiesCount">0</span>
+            <span class="stat-label">Lab Topologies</span>
+        </div>
+        <div class="stat-item fade-in">
+            <span class="stat-number" id="accessCount">0</span>
+            <span class="stat-label">Free Access</span>
+        </div>
+    </section>
+
+    <!-- Featured Courses -->
+    <section class="featured-courses" id="courses">
+        <h2 class="section-title fade-in">Featured Courses</h2>
+        <div class="courses-grid">
+            <!-- Course Card 1 -->
+            <div class="course-card">
+                <div class="course-icon"><i class="fa-solid fa-network-wired"></i></div>
+                <div class="course-content">
+                    <div class="course-header">
+                        <span class="course-module">M01</span>
+                        <span class="difficulty-badge difficulty-beginner">Beginner</span>
+                    </div>
+                    <h3 class="course-title">IP Addressing</h3>
+                    <p class="course-description">Learn IPv4 addressing, subnetting, and network fundamentals using real-world Kenyan examples.</p>
+                    <div class="course-meta">
+                        <span>Est. Time: 4 hours</span>
+                        <span>6 Lessons</span>
+                    </div>
+                    <button class="course-button">Start Module →</button>
+                </div>
+            </div>
+
+            <!-- Course Card 2 -->
+            <div class="course-card">
+                <div class="course-icon"><i class="fa-solid fa-router"></i></div>
+                <div class="course-content">
+                    <div class="course-header">
+                        <span class="course-module">M02</span>
+                        <span class="difficulty-badge difficulty-beginner">Beginner</span>
+                    </div>
+                    <h3 class="course-title">Routing & OSPF</h3>
+                    <p class="course-description">Master dynamic routing protocols, OSPF configuration, and network redundancy.</p>
+                    <div class="course-meta">
+                        <span>Est. Time: 5 hours</span>
+                        <span>8 Lessons</span>
+                    </div>
+                    <button class="course-button">Start Module →</button>
+                </div>
+            </div>
+
+            <!-- Course Card 3 -->
+            <div class="course-card">
+                <div class="course-icon"><i class="fa-solid fa-exchange-alt"></i></div>
+                <div class="course-content">
+                    <div class="course-header">
+                        <span class="course-module">M03</span>
+                        <span class="difficulty-badge difficulty-intermediate">Intermediate</span>
+                    </div>
+                    <h3 class="course-title">VLANs & Switching</h3>
+                    <p class="course-description">Configure virtual LANs, trunking, and inter-VLAN routing for segmented networks.</p>
+                    <div class="course-meta">
+                        <span>Est. Time: 4 hours</span>
+                        <span>7 Lessons</span>
+                    </div>
+                    <button class="course-button">Start Module →</button>
+                </div>
+            </div>
+
+            <!-- Course Card 4 -->
+            <div class="course-card">
+                <div class="course-icon"><i class="fa-solid fa-shield-alt"></i></div>
+                <div class="course-content">
+                    <div class="course-header">
+                        <span class="course-module">M04</span>
+                        <span class="difficulty-badge difficulty-intermediate">Intermediate</span>
+                    </div>
+                    <h3 class="course-title">Firewalls & ACLs</h3>
+                    <p class="course-description">Implement access control lists and firewall rules to secure network boundaries.</p>
+                    <div class="course-meta">
+                        <span>Est. Time: 4 hours</span>
+                        <span>6 Lessons</span>
+                    </div>
+                    <button class="course-button">Start Module →</button>
+                </div>
+            </div>
+
+            <!-- Course Card 5 -->
+            <div class="course-card">
+                <div class="course-icon"><i class="fa-solid fa-calculator"></i></div>
+                <div class="course-content">
+                    <div class="course-header">
+                        <span class="course-module">M05</span>
+                        <span class="difficulty-badge difficulty-intermediate">Intermediate</span>
+                    </div>
+                    <h3 class="course-title">Subnetting Mastery</h3>
+                    <p class="course-description">Advanced subnetting techniques, VLSM, and network design optimization.</p>
+                    <div class="course-meta">
+                        <span>Est. Time: 5 hours</span>
+                        <span>8 Lessons</span>
+                    </div>
+                    <button class="course-button">Start Module →</button>
+                </div>
+            </div>
+
+            <!-- Course Card 6 -->
+            <div class="course-card">
+                <div class="course-icon"><i class="fa-solid fa-globe"></i></div>
+                <div class="course-content">
+                    <div class="course-header">
+                        <span class="course-module">M06</span>
+                        <span class="difficulty-badge difficulty-advanced">Advanced</span>
+                    </div>
+                    <h3 class="course-title">WAN Simulation</h3>
+                    <p class="course-description">Simulate wide area networks, VPNs, and remote connectivity solutions.</p>
+                    <div class="course-meta">
+                        <span>Est. Time: 5 hours</span>
+                        <span>7 Lessons</span>
+                    </div>
+                    <button class="course-button">Start Module →</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="how-it-works">
+        <h2 class="section-title fade-in" id="how-it-works">How It Works</h2>
+        <div class="steps-container">
+            <!-- Step 1 -->
+            <div class="step fade-in">
+                <div class="step-number">1</div>
+                <div class="step-icon"><i class="fa-solid fa-book-open"></i></div>
+                <h3 class="step-title">Learn</h3>
+                <p class="step-description">Access interactive Moodle modules and video walkthroughs optimized for low-bandwidth connections.</p>
+            </div>
+            <div class="step-connector"></div>
+
+            <!-- Step 2 -->
+            <div class="step fade-in">
+                <div class="step-number">2</div>
+                <div class="step-icon"><i class="fa-solid fa-laptop-code"></i></div>
+                <h3 class="step-title">Simulate</h3>
+                <p class="step-description">Practice in browser-based CLI terminal with live network topology visualization.</p>
+            </div>
+            <div class="step-connector"></div>
+
+            <!-- Step 3 -->
+            <div class="step fade-in">
+                <div class="step-number">3</div>
+                <div class="step-icon"><i class="fa-solid fa-certificate"></i></div>
+                <h3 class="step-title">Certify</h3>
+                <p class="step-description">Complete auto-graded labs and earn verifiable CCNA-aligned certificates.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="testimonials" id="testimonials">
+        <h2 class="section-title fade-in">Student Stories</h2>
+        <div class="testimonials-grid">
+            <!-- Testimonial 1 -->
+            <div class="testimonial-card fade-in">
+                <div class="testimonial-header">
+                    <div class="testimonial-avatar">BK</div>
+                    <div class="testimonial-info">
+                        <h3>Brian Kipkoech</h3>
+                        <p>Kericho County</p>
+                    </div>
+                </div>
+                <p class="testimonial-text">"I typed my first router command on my Infinix phone. I never thought I'd learn Cisco networking without leaving my village."</p>
+            </div>
+
+            <!-- Testimonial 2 -->
+            <div class="testimonial-card fade-in">
+                <div class="testimonial-header">
+                    <div class="testimonial-avatar">FC</div>
+                    <div class="testimonial-info">
+                        <h3>Faith Chebet</h3>
+                        <p>Nakuru County</p>
+                    </div>
+                </div>
+                <p class="testimonial-text">"The Boda Boda analogy for data packets finally made IP addressing click for me. Now I'm on Module 4."</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Enrollment CTA -->
+    <section class="enrollment-cta" id="enroll">
+        <h2 class="section-title fade-in">Join Alumni NetLabs — Free</h2>
+        <p class="fade-in">Connect your phone to our solar-powered Wi-Fi and start your CCNA journey today.</p>
+        <form class="enrollment-form fade-in" id="enrollmentForm">
+            <input type="text" placeholder="Full Name" required>
+            <input type="tel" placeholder="Phone Number (for SMS alerts)" required>
+            <input type="text" placeholder="Village/Sub-location" required>
+            <select required>
+                <option value="" disabled selected>Device Type</option>
+                <option value="android">Android Phone</option>
+                <option value="laptop">Laptop</option>
+                <option value="both">Both</option>
+            </select>
+            <button type="submit" class="cta-button">Join Now</button>
+        </form>
+        <div class="submit-message" id="submitMessage">
+            Welcome to Alumni NetLabs! You will receive an SMS confirmation shortly.
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-column">
+                <h3>Alumni NetLabs</h3>
+                <p>Powered by solar. Built for Kenya.</p>
+                <p>An offline-first networking education platform bringing real CCNA labs to rural students through solar-powered Raspberry Pi hotspots.</p>
+            </div>
+            <div class="footer-column">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="#courses">Courses</a></li>
+                    <li><a href="#labs">Labs</a></li>
+                    <li><a href="#dashboard">Dashboard</a></li>
+                    <li><a href="#how-it-works">About</a></li>
+                    <li><a href="#enroll">Enroll</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Contact</h3>
+                <ul>
+                    <li><i class="fa-solid fa-location-dot"></i> Rural Kenya</li>
+                    <li><i class="fa-solid fa-phone"></i> +254 XXX XXXXX</li>
+                    <li><i class="fa-solid fa-envelope"></i> info@alumninetlabs.ke</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            © 2025 Alumni NetLabs — Build the Internet from Anywhere
+        </div>
+    </footer>
+
+    <script>
+        // Hamburger menu toggle
+        document.getElementById('hamburger').addEventListener('click', function() {
+            document.querySelector('.nav-links').classList.toggle('active');
+        });
+
+        // Animate stats on scroll
+        const stats = [
+            { element: document.getElementById('studentsCount'), target: 120 },
+            { element: document.getElementById('modulesCount'), target: 6 },
+            { element: document.getElementById('topologiesCount'), target: 50 },
+            { element: document.getElementById('accessCount'), target: 100 }
+        ];
+
+        function animateStats() {
+            stats.forEach(stat => {
+                if (stat.element) {
+                    const observer = new IntersectionObserver((entries) => {
+                        if (entries[0].isIntersecting) {
+                            let current = 0;
+                            const increment = Math.ceil(stat.target / 20); // 20 steps
+                            const timer = setInterval(() => {
+                                current += increment;
+                                if (current >= stat.target) {
+                                    current = stat.target;
+                                    clearInterval(timer);
+                                }
+                                stat.element.textContent = current;
+                            }, 50);
+                            observer.disconnect(); // Stop observing once animated
+                        }
+                    }, { threshold: 0.5 });
+                    observer.observe(stat.element);
+                }
+            });
+        }
+
+        // Form submission
+        document.getElementById('enrollmentForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            document.getElementById('submitMessage').style.display = 'block';
+            this.reset();
+        });
+
+        // Initialize animations on load
+        document.addEventListener('DOMContentLoaded', function() {
+            animateStats();
+        });
+    </script>
+</body>
+</html>

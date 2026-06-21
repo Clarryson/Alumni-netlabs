@@ -1,0 +1,1003 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OSPF Lab 1 - Alumni NetLabs</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --navy: #0A1628;
+            --electric-blue: #0066CC;
+            --white: #FFFFFF;
+            --light-blue: #D6E8F7;
+            --dark-gray: #4A4A4A;
+            --terminal-bg: #0d1117;
+            --terminal-text: #39FF14;
+            --success-green: #28a745;
+            --warning-yellow: #ffc107;
+            --danger-red: #dc3545;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--white);
+            color: var(--dark-gray);
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        /* Navbar - Same as others */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: var(--navy);
+            color: var(--white);
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--white);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: var(--white);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--electric-blue);
+        }
+
+        .cta-button {
+            background-color: var(--electric-blue);
+            color: var(--white);
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 4px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .cta-button:hover {
+            background-color: #0052a3;
+        }
+
+        .cta-outline {
+            background-color: transparent;
+            border: 2px solid var(--white);
+            color: var(--white);
+        }
+
+        .cta-outline:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            background-color: var(--electric-blue);
+            color: var(--white);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: bold;
+        }
+
+        .notification-bell {
+            position: relative;
+            font-size: 1.25rem;
+            cursor: pointer;
+        }
+
+        .notification-badge {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background-color: var(--danger-red);
+            color: var(--white);
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 0.75rem;
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+        }
+
+        .hamburger span {
+            width: 25px;
+            height: 3px;
+            background-color: var(--white);
+            border-radius: 3px;
+        }
+
+        /* Lab Header */
+        .lab-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: var(--light-blue);
+            padding: 1rem 2rem;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .lab-title {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .lab-title h2 {
+            color: var(--navy);
+            margin: 0;
+        }
+
+        .lab-timer {
+            background-color: var(--navy);
+            color: var(--white);
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            font-weight: 600;
+            font-family: monospace;
+        }
+
+        .end-lab-btn {
+            background-color: var(--danger-red);
+        }
+
+        .end-lab-btn:hover {
+            background-color: #c82333;
+        }
+
+        .status-pill {
+            display: inline-block;
+            background-color: var(--success-green);
+            color: var(--white);
+            padding: 0.25rem 0.75rem;
+            border-radius: 12px;
+            font-size: 0.875rem;
+            font-weight: 600;
+        }
+
+        /* Main Layout */
+        .lab-main {
+            display: flex;
+            height: calc(100vh - 140px); /* Account for header and toolbar */
+            overflow: hidden;
+        }
+
+        /* Topo Viewer */
+        .topo-viewer {
+            flex: 1;
+            background-color: var(--white);
+            border-right: 1px solid #eee;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .topo-title {
+            padding: 1rem;
+            background-color: var(--light-blue);
+            border-bottom: 1px solid #ddd;
+        }
+
+        .topo-title h3 {
+            color: var(--navy);
+            margin: 0;
+        }
+
+        .topo-svg {
+            width: 100%;
+            height: calc(100% - 50px);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Browser Terminal */
+        .browser-terminal {
+            flex: 1;
+            background-color: var(--terminal-bg);
+            color: var(--terminal-text);
+            font-family: 'Courier New', monospace;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .terminal-output {
+            flex: 1;
+            padding: 1rem;
+            overflow-y: auto;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+
+        .terminal-prompt {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0 1rem;
+        }
+
+        .terminal-path {
+            color: var(--terminal-text);
+        }
+
+        .terminal-input {
+            background-color: transparent;
+            border: none;
+            color: var(--terminal-text);
+            font-family: 'Courier New', monospace;
+            font-size: 1rem;
+            width: 100%;
+            outline: none;
+        }
+
+        .terminal-input::placeholder {
+            color: rgba(57, 255, 20, 0.5);
+        }
+
+        /* Micro-step Guide */
+        .micro-step-guide {
+            width: 300px;
+            background-color: var(--white);
+            border-left: 1px solid #eee;
+            overflow-y: auto;
+        }
+
+        .guide-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: var(--light-blue);
+            padding: 1rem;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .guide-header h3 {
+            color: var(--navy);
+            margin: 0;
+        }
+
+        .guide-toggle {
+            background: none;
+            border: none;
+            font-size: 1.25rem;
+            cursor: pointer;
+            color: var(--dark-gray);
+        }
+
+        .guide-content {
+            padding: 1.5rem;
+        }
+
+        .step {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            padding: 1rem;
+            border-radius: 4px;
+            transition: background-color 0.3s;
+        }
+
+        .step:hover {
+            background-color: var(--light-blue);
+        }
+
+        .step-number {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: bold;
+            font-size: 0.875rem;
+            flex-shrink: 0;
+        }
+
+        .step-number.completed {
+            background-color: var(--success-green);
+            color: var(--white);
+        }
+
+        .step-number.current {
+            background-color: var(--electric-blue);
+            color: var(--white);
+            animation: pulse 1.5s infinite;
+        }
+
+        .step-number.locked {
+            background-color: #ccc;
+            color: var(--white);
+        }
+
+        .step-content {
+            flex: 1;
+        }
+
+        .step-title {
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+            color: var(--navy);
+        }
+
+        .step-description {
+            font-size: 0.9rem;
+            color: var(--dark-gray);
+        }
+
+        .step.progress-bar-container {
+            width: 100%;
+            height: 6px;
+            background-color: #eee;
+            border-radius: 3px;
+            overflow: hidden;
+            margin-top: 0.5rem;
+        }
+
+        .step.progress-fill {
+            height: 100%;
+            background-color: var(--electric-blue);
+            width: 38%; /* 3 of 8 steps */
+            transition: width 0.5s ease;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        /* Lab Toolbar */
+        .lab-toolbar {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            padding: 1rem;
+            background-color: var(--white);
+            border-top: 1px solid #ddd;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .toolbar-btn {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 4px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .toolbar-btn.primary {
+            background-color: var(--electric-blue);
+            color: var(--white);
+        }
+
+        .toolbar-btn.primary:hover {
+            background-color: #0052a3;
+        }
+
+        .toolbar-btn.secondary {
+            background-color: var(--light-blue);
+            color: var(--navy);
+            border: 1px solid #ddd;
+        }
+
+        .toolbar-btn.secondary:hover {
+            background-color: #c8d6e3;
+        }
+
+        .toolbar-btn.danger {
+            background-color: var(--danger-red);
+            color: var(--white);
+        }
+
+        .toolbar-btn.danger:hover {
+            background-color: #c82333;
+        }
+
+        /* Packet Capture Panel */
+        .packet-capture-panel {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 0;
+            background-color: var(--white);
+            box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            transition: height 0.5s ease;
+            z-index: 1000;
+        }
+
+        .packet-capture-panel.open {
+            height: 300px;
+        }
+
+        .packet-capture-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: var(--light-blue);
+            padding: 1rem;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .packet-capture-header h3 {
+            color: var(--navy);
+            margin: 0;
+        }
+
+        .close-packet-btn {
+            background: none;
+            border: none;
+            font-size: 1.25rem;
+            cursor: pointer;
+            color: var(--dark-gray);
+        }
+
+        .packet-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .packet-table th,
+        .packet-table td {
+            padding: 0.75rem;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+
+        .packet-table th {
+            background-color: var(--navy);
+            color: var(--white);
+            font-weight: 600;
+        }
+
+        .packet-table tr:hover {
+            background-color: #f5f5f5;
+        }
+
+        .highlight-ospf {
+            background-color: rgba(0, 102, 204, 0.1);
+        }
+
+        /* Submit Lab Button */
+        .submit-lab-container {
+            position: sticky;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background-color: var(--white);
+            padding: 1.5rem;
+            text-align: center;
+            border-top: 1px solid #ddd;
+            z-index: 100;
+        }
+
+        .submit-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 1rem 2rem;
+            background-color: var(--electric-blue);
+            color: var(--white);
+            border: none;
+            border-radius: 4px;
+            font-weight: 600;
+            font-size: 1.125rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+        }
+
+        .submit-btn:hover {
+            background-color: #0052a3;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+        }
+
+        .submit-btn:active {
+            transform: translateY(0);
+        }
+
+        .submit-btn.loading {
+            pointer-events: none;
+            opacity: 0.7;
+        }
+
+        .submit-btn.loading .spinner {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-top: 2px solid var(--white);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Result Modal */
+        .result-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(5px);
+            justify-content: center;
+            align-items: center;
+            z-index: 1001;
+        }
+
+        .result-modal-content {
+            background-color: var(--white);
+            color: var(--dark-gray);
+            padding: 2.5rem;
+            border-radius: 8px;
+            width: 90%;
+            max-width: 500px;
+            text-align: center;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+        }
+
+        .result-modal-content h3 {
+            color: var(--navy);
+            margin-bottom: 1.5rem;
+        }
+
+        .result-score {
+            font-size: 3rem;
+            font-weight: bold;
+            margin: 1rem 0;
+        }
+
+        .result-details {
+            text-align: left;
+            margin: 1.5rem 0;
+            padding: 1rem;
+            background-color: var(--light-blue);
+            border-radius: 4px;
+        }
+
+        .result-detail {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.5rem 0;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .result-detail:last-child {
+            border-bottom: none;
+        }
+
+        .result-detail.passed {
+            color: var(--success-green);
+        }
+
+        .result-detail.failed {
+            color: var(--danger-red);
+        }
+
+        .close-modal-btn {
+            margin-top: 1.5rem;
+            padding: 0.75rem 1.5rem;
+            background-color: var(--electric-blue);
+            color: var(--white);
+            border: none;
+            border-radius: 4px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .close-modal-btn:hover {
+            background-color: #0052a3;
+        }
+
+        /* Footer - Same as others */
+        .footer {
+            background-color: var(--navy);
+            color: var(--white);
+            padding: 2rem;
+            text-align: center;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                gap: 1rem;
+                background-color: var(--navy);
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                padding: 1rem;
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .hamburger {
+                display: flex;
+            }
+
+            .lab-main {
+                flex-direction: column;
+                height: auto;
+            }
+
+            .topo-viewer {
+                height: 300px;
+                border-right: none;
+                border-bottom: 1px solid #eee;
+            }
+
+            .browser-terminal {
+                height: 300px;
+            }
+
+            .micro-step-guide {
+                width: 100%;
+                height: 200px;
+                border-left: none;
+                border-top: 1px solid #eee;
+            }
+
+            .submit-lab-container {
+                position: relative;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .lab-header {
+                flex-direction: column;
+                gap: 1rem;
+                text-align: center;
+            }
+
+            .lab-title {
+                justify-content: center;
+            }
+
+            .lab-toolbar {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .toolbar-btn {
+                flex: 1;
+                min-width: 120px;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="logo">Alumni NetLabs</div>
+        <ul class="nav-links">
+            <li><a href="index.html">Courses</a></li>
+            <li><a href="dashboard.html">Dashboard</a></li>
+            <li><a href="#" class="active">Labs</a></li>
+            <li><a href="admin.html">Admin</a></li>
+        </ul>
+        <div class="user-profile">
+            <div class="user-avatar">BK</div>
+            <div>
+                <div>Brian Kipkoech</div>
+                <div style="font-size: 0.875rem; opacity: 0.8;">Student</div>
+            </div>
+        </div>
+        <div class="notification-bell">
+            <i class="fa-solid fa-bell"></i>
+            <div class="notification-badge">2</div>
+        </div>
+        <div class="hamburger" id="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </nav>
+
+    <!-- Lab Header -->
+    <header class="lab-header">
+        <div class="lab-title">
+            <i class="fa-solid fa-flask"></i>
+            <h2>Module 3 — OSPF Lab 1: Single-Area Configuration</h2>
+        </div>
+        <div class="lab-timer" id="labTimer">00:00:00</div>
+        <button class="cta-button end-lab-btn" id="endLabBtn">End Lab</button>
+        <div class="status-pill" id="statusPill">Lab Active — 3 nodes running</div>
+    </header>
+
+    <!-- Main Lab Content -->
+    <main class="lab-main">
+        <!-- Topo Viewer -->
+        <section class="topo-viewer">
+            <div class="topo-title">
+                <h3>Network Topology</h3>
+            </div>
+            <div class="topo-svg" id="topoSvg">
+                <!-- SVG will be generated by JavaScript -->
+                <svg width="400" height="300" viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Background -->
+                    <rect width="100%" height="100%" fill="white"/>
+
+                    <!-- Routers -->
+                    <g id="routers">
+                        <!-- R1 -->
+                        <g class="router" data-router="R1" data-ip="10.0.1.1">
+                            <circle cx="100" cy="150" r="30" fill="#0066CC" stroke="#0052a3" stroke-width="2"/>
+                            <text x="100" y="155" text-anchor="middle" fill="white" font-weight="bold" font-size="14">R1</text>
+                            <text x="100" y="175" text-anchor="middle" fill="white" font-size="12">10.0.1.1</text>
+                        </g>
+
+                        <!-- R2 -->
+                        <g class="router" data-router="R2" data-ip="10.0.2.1">
+                            <circle cx="200" cy="150" r="30" fill="#0066CC" stroke="#0052a3" stroke-width="2"/>
+                            <text x="200" y="155" text-anchor="middle" fill="white" font-weight="bold" font-size="14">R2</text>
+                            <text x="200" y="175" text-anchor="middle" fill="white" font-size="12">10.0.2.1</text>
+                        </g>
+
+                        <!-- R3 -->
+                        <g class="router" data-router="R3" data-ip="10.0.3.1">
+                            <circle cx="300" cy="150" r="30" fill="#0066CC" stroke="#0052a3" stroke-width="2"/>
+                            <text x="300" y="155" text-anchor="middle" fill="white" font-weight="bold" font-size="14">R3</text>
+                            <text x="300" y="175" text-anchor="middle" fill="white" font-size="12">10.0.3.1</text>
+                        </g>
+                    </g>
+
+                    <!-- Links -->
+                    <g id="links">
+                        <!-- R1-R2 -->
+                        <line x1="130" y1="150" x2="170" y2="150" stroke="#666" stroke-width="4"/>
+                        <circle cx="130" cy="150" r="6" fill="#00FF00"/>
+                        <circle cx="170" cy="150" r="6" fill="#00FF00"/>
+
+                        <!-- R2-R3 -->
+                        <line x1="230" y1="150" x2="270" y2="150" stroke="#666" stroke-width="4"/>
+                        <circle cx="230" cy="150" r="6" fill="#00FF00"/>
+                        <circle cx="270" cy="150" r="6" fill="#00FF00"/>
+                    </g>
+                </svg>
+            </div>
+        </section>
+
+        <!-- Browser Terminal -->
+        <section class="browser-terminal">
+            <div class="terminal-output" id="terminalOutput">
+                Router> enable
+                Router# show version
+                Cisco IOS Software, C1900 Software (C1900-UNIVERSALK9-M), Version 15.9(3)M3, RELEASE SOFTWARE (fc1)
+                Technical Support: http://www.cisco.com/techsupport
+                Copyright (c) 1986-2019 by Cisco Systems, Inc.
+                Compiled Thu 24-Jan-19 19:00 by prod_rel_team
+
+                Router# show ip interface brief
+                Interface              IP-Address      OK? Method Status                Protocol
+                GigabitEthernet0/0     10.0.1.1        YES manual up                    up
+                GigabitEthernet0/1     unassigned      YES unset  administratively down down
+                GigabitEthernet0/2     unassigned      YES unset  administratively down down
+
+                Router# configure terminal
+                Enter configuration commands, one per line.  End with CNTL/Z.
+                Router(config)# hostname R1
+                R1(config)# interface gigabitethernet0/0
+                R1(config-if)# ip address 10.0.1.1 255.255.255.0
+                R1(config-if)# no shutdown
+                R1(config-if)# exit
+                R1(config)# router ospf 1
+                R1(config-router)# network 10.0.1.0 0.0.0.255 area 0
+                R1(config-router)# exit
+                R1(config)# exit
+                R1# copy running-config startup-config
+                Destination filename [startup-config]?
+                Building configuration...
+                [OK]
+                R1#
+            </div>
+            <div class="terminal-prompt">
+                <span class="terminal-path">R1#</span>
+                <input type="text" class="terminal-input" id="terminalInput" placeholder="Type a command...">
+            </div>
+        </section>
+
+        <!-- Micro-step Guide -->
+        <aside class="micro-step-guide">
+            <div class="guide-header">
+                <h3>Lab Steps</h3>
+                <button class="guide-toggle" id="guideToggle"><i class="fa-solid fa-chevron-up"></i></button>
+            </div>
+            <div class="guide-content">
+                <div class="step progress-bar-container">
+                    <div class="progress-fill"></div>
+                </div>
+
+                <!-- Step 1 -->
+                <div class="step">
+                    <div class="step-number completed">1</div>
+                    <div class="step-content">
+                        <div class="step-title">Configure R1 hostname</div>
+                        <div class="step-description">Set router hostname to R1</div>
+                    </div>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="step">
+                    <div class="step-number completed">2</div>
+                    <div class="step-content">
+                        <div class="step-title">Configure R1 IP address</div>
+                        <div class="step-description">Assign 10.0.1.1/24 to GigabitEthernet0/0</div>
+                    </div>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="step">
+                    <div class="step-number completed">3</div>
+                    <div class="step-content">
+                        <div class="step-title">Configure OSPF on R1</div>
+                        <div class="step-description">Enable OSPF and advertise 10.0.1.0/24 network</div>
+                    </div>
+                </div>
+
+                <!-- Step 4 - Current -->
+                <div class="step">
+                    <div class="step-number current">4</div>
+                    <div class="step-content">
+                        <div class="step-title">Configure OSPF on R2</div>
+                        <div class="step-description">assign network 10.0.2.0/24 to area 0</div>
+                    </div>
+                </div>
+
+                <!-- Step 5 -->
+                <div class="step">
+                    <div class="step-number locked">5</div>
+                    <div class="step-content">
+                        <div class="step-title">Configure OSPF on R3</div>
+                        <div class="step-description">assign network 10.0.3.0/24 to area 0</div>
+                    </div>
+                </div>
+
+                <!-- Step 6 -->
+                <div class="step">
+                    <div class="step-number locked">6</div>
+                    <div class="step-content">
+                        <div class="step-title">Verify OSPF neighbors</div>
+                        <div class="step-description">Check that all routers have formed adjacencies</div>
+                    </div>
+                </div>
+
+                <!-- Step 7 -->
+                <div class="step">
+                    <div class="step-number locked">7</div>
+                    <div class="step-content">
+                        <div class="step-title">Verify routing table</div>
+                        <div class="step-description">Confirm all networks are learned via OSPF</div>
+                    </div>
+                </div>
+
+                <!-- Step 8 -->
+                <div class="step">
+                    <div class="step-number locked">8</div>
+                    <div class="step-content">
+                        <div class="step-title">Save configuration</div>
+                        <div class="step-description">Copy running config to startup config on all routers</div>
+                    </div>
+                </div>
+            </div>
+        </aside>
+    </main>
+
+    <!-- Lab Toolbar -->
+    <div class="lab-toolbar">
+        <button class="toolbar-btn secondary" id="viewPacketBtn">
+            <i class="fa-solid fa-table-cells-large"></i> View Packet Capture
+        </button>
+        <button class="toolbar-btn secondary" id="downloadPdfBtn">
+            <i class="fa-solid fa-file-pdf"></i> Download Lab Guide PDF
+        </button>
+        <button class="toolbar-btn secondary" id="hintBtn">
+            <i class="fa-solid fa-lightbulb"></i> Ask for Hint
+        </button>
+    </div>
+
+    <!-- Packet Capture Panel -->
+    <div class="packet-capture-panel" id="packetCapturePanel">
+        <div class="packet-capture-header">
+            <h3>Packet Capture - OSPF Hello Packets</h3>
+            <button class="close-packet-btn" id="closePacketBtn">&times;</button>
+        </div>
+        <table class="packet-table" id="packetTable">
+            <thead>
+                <tr>
+                    <th>Time</th>
+                    <th>Source IP</th>
+                    <th>Destination IP</th>
+                    <th>Protocol</th>
+                    <th>Info</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="highlight-ospf">
+                    <td>00:00:01.123</td>
+                    <td>10.0.1.1</td>
+                    <td>224.0.0.5</td>
+                    <td>OSPF</td>
+                    <td>Hello, DR: 0.0.0.0, BDR: 0.0.0.0</td>
+                </tr>
+                <tr>
+                    <td>00:00:01.125</td>
+                    <td>10.0.1.1</td>
+                    <td>10.0.2.2</td>
+                    <td>TCP</td>
+                    <td>[SYN] Port 5000 → 23</td>
+                </tr>
+                <tr class="highlight-ospf">
+                    <td>00:00:02.123</td>
+                    <td>10.0.2.1</td>
+                    <td>224.0.0.5</td>
+                    <td>OSPF</td>
+                    <td>Hello, DR: 0.0.0.0, BDR: 0.0.0.0</td>
+                </tr>
+                <tr>
+                    <td>00:00:02.125</td>
+                    <td>10.0.2.1</td>
+                    <td>10.0.1.1</td
